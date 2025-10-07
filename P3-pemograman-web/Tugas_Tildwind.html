@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Instagram</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- 
+  ========================================
+  README.md (Penjelasan Desain & Refleksi)
+  ========================================
+
+  # Profil Instagram (Tailwind CSS)
+
+  ## 📌 Deskripsi
+  Proyek ini adalah implementasi sederhana halaman profil Instagram dengan **Tailwind CSS**.  
+  Struktur meliputi:
+  1. Header Profil
+  2. Bio
+  3. Feed (12 postingan gambar digital)
+  4. Footer
+
+  ## 🎯 Tujuan
+  - Melatih penggunaan **utility-first CSS** dengan Tailwind.
+  - Membuat layout responsif (mobile-first).
+  - Menggunakan fitur responsive utility, order, grid nesting, col-span.
+
+  ## ⚡ Fitur Tailwind yang digunakan
+  - **Responsive utilities:** `sm:`, `md:`, `lg:` (contoh: `md:grid-cols-3`, `lg:grid-cols-4`).
+  - **Order utilities:** Tombol `Follow` berubah posisi di layar desktop (`md:order-2`).
+  - **Grid & col-span:** Feed gambar menggunakan `grid` dengan jumlah kolom berubah sesuai breakpoint.
+
+  ## 📱 Layout Responsif
+  - **Mobile (default):** Feed 1 kolom (`grid-cols-1`).
+  - **Tablet (md):** Feed 3 kolom (`md:grid-cols-3`).
+  - **Desktop (lg):** Feed 4 kolom (`lg:grid-cols-4`).
+
+  ## 🖼️ Gambar
+  - Simpan foto profil di `assets/img/profile.jpg`.
+  - Simpan minimal 12 karya digital di `assets/img/post1.jpg` hingga `assets/img/post12.jpg`.
+
+  ## 💭 Refleksi
+  - **Tantangan:** Mengatur tombol agar posisinya berubah sesuai ukuran layar (solusi: `order`).
+  - **Belajar:** Tailwind sangat efisien untuk layout responsif tanpa banyak CSS kustom.
+  - **Kedepan:** Bisa ditambah fitur interaktif dengan JavaScript (like, comment, carousel story).
+
+  ========================================
+  END README.md
+  ========================================
+  -->
+
+  <!-- HEADER PROFIL -->
+  <header class="flex flex-col md:flex-row items-center md:items-start md:space-x-8 p-6 border-b">
+    <!-- Foto Profil -->
+    <div class="flex-shrink-0 mb-4 md:mb-0">
+      <img src="images/1.jpg" alt="Foto Profil"
+           class="w-28 h-28 md:w-36 md:h-36 rounded-full object-cover shadow-md">
+    </div>
+
+    <!-- Info Profil -->
+    <div class="flex-1 text-center md:text-left">
+      <!-- Username & Tombol -->
+      <div class="flex flex-col sm:flex-row sm:justify-center md:justify-start items-center gap-3 mb-3">
+        <h1 class="text-2xl font-semibold">ari377_</h1>
+        <!-- Tombol Follow/Edit (berubah ukuran & posisi antar breakpoint) -->
+        <button class="px-4 py-1 text-sm bg-blue-500 text-white rounded md:order-2 md:px-6 md:py-2">
+          Follow
+        </button>
+      </div>
+
+      <!-- Statistik -->
+      <ul class="flex flex-col sm:flex-row justify-center md:justify-start gap-4 text-gray-700 mb-3">
+        <li><span class="font-semibold">12</span> posts</li>
+        <li><span class="font-semibold">295</span> followers</li>
+        <li><span class="font-semibold">593</span> following</li>
+      </ul>
+
+      <!-- Bio -->
+      <p class="text-sm md:text-base">🎨 Digital Artist</p>
+    </div>
+  </header>
+
+  <!-- FEED -->
+  <main class="p-4">
+    <h2 class="text-lg font-semibold mb-4">Posts</h2>
+    <!-- Grid responsif -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+      <!-- 12 gambar contoh -->
+      <img src="images/3.jpg" alt="post" class="w-full h-64 object-cover">
+      <img src="images/4.jpg" alt="post" class="w-full h-64 object-cover">
+      <img src="images/5.jpg" alt="post" class="w-full h-64 object-cover">
+      <img src="images/6.jpg" alt="post" class="w-full h-64 object-cover">
+      <img src="images/7.jpg" alt="post" class="w-full h-64 object-cover">
+      <img src="images/15.png" alt="post" class="w-full h-64 object-cover">
+      <img src="images/1.jpg" alt="post" class="w-full h-64 object-cover">
+      <img src="images/Carrera.png" alt="post" class="w-full h-64 object-cover">
+      <img src="images/Rimuru Tempes.png" alt="post" class="w-full h-64 object-cover">
+      <img src="images/16.png" alt="post" class="w-full h-64 object-cover">
+      <img src="images/13.jpg" alt="post" class="w-full h-64 object-cover">
+      <img src="images/14.jpg" alt="post" class="w-full h-64 object-cover">
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-8 py-4 border-t text-center text-sm text-gray-500">
+    © 2025 Instagram Clone — Dibuat dengan Tailwind CSS
+  </footer>
+
+</body>
+</html>
